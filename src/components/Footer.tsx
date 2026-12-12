@@ -1,5 +1,4 @@
 import React from 'react';
-import { Heart } from 'lucide-react';
 import * as LucideIcons from 'lucide-react';
 import { socialLinks } from '../data/social';
 
@@ -47,9 +46,6 @@ const Footer: React.FC = () => {
             </div>
             <p className="text-sm">
               &copy; {currentYear} Unity Game Developer. All rights reserved.
-            </p>
-            <p className="text-sm flex items-center mt-1">
-              Made with <Heart size={14} className="text-secondary-400 mx-1" /> React &amp; three.js
             </p>
           </div>
         </div>

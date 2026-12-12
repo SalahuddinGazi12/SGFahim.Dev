@@ -21,4 +21,24 @@ export const playableGames: PlayableGame[] = [
     tags: ['Puzzle', 'Casual', '30 Missions'],
     orientation: 'portrait',
   },
+  {
+    id: 'kitty-pour',
+    title: 'Kitty Pour',
+    tagline: 'Sort the colors. Make the kitties happy!',
+    description:
+      'A cute water sort puzzle. Pour liquids between tubes until every color is sorted, using undo, hints, extra tubes and level skips when you get stuck. Best played in portrait.',
+    playUrl: 'https://kitty-pour-game.netlify.app/',
+    tags: ['Puzzle', 'Water Sort', 'Casual'],
+    orientation: 'portrait',
+  },
+  {
+    id: 'tuna-waves',
+    title: 'Tuna Waves',
+    tagline: 'Ride the waves!',
+    description:
+      'An ocean arcade game with Classic, Endless and Race modes (Easy or Hard), plus skins to customize your tuna. Best played in landscape.',
+    playUrl: 'https://tuna-waves-game.netlify.app/',
+    tags: ['Arcade', 'Endless', 'Race'],
+    orientation: 'landscape',
+  },
 ];

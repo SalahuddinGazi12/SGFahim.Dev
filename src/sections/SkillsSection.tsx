@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import * as LucideIcons from 'lucide-react';
 import SectionHeading from '../components/SectionHeading';
+import TiltCard from '../components/TiltCard';
 import { skills } from '../data/skills';
 
 type IconName = keyof typeof LucideIcons;
@@ -29,22 +30,22 @@ const SkillCard: React.FC<SkillCardProps> = ({ name, level, icon, index }) => {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.4, delay: index * 0.1 }}
-      className="bg-dark-800 p-6 rounded-lg border border-dark-700 hover:border-primary-500/30 transition-all duration-300"
     >
+      <TiltCard className="hud-panel p-6 h-full">
       <div className="flex items-center mb-4">
-        <div className="p-2 bg-primary-500/20 rounded-lg mr-4">
+        <div className="p-2 bg-primary-400/15 rounded-sm mr-4">
           <IconComponent className="text-primary-500" size={24} />
         </div>
         <h3 className="text-lg font-semibold text-white">{name}</h3>
       </div>
       
-      <div className="w-full bg-dark-700 rounded-full h-2.5 mb-2">
+      <div className="w-full bg-dark-600 border border-primary-400/20 h-2.5 mb-2">
         <motion.div
           initial={{ width: 0 }}
           whileInView={{ width: `${level * 10}%` }}
           viewport={{ once: true }}
           transition={{ duration: 1, delay: index * 0.1 + 0.3 }}
-          className="h-2.5 rounded-full bg-gradient-to-r from-primary-600 to-secondary-500"
+          className="h-full bg-gradient-to-r from-primary-400 to-secondary-400 shadow-[0_0_10px_rgba(34,211,238,0.6)]"
         ></motion.div>
       </div>
       
@@ -53,13 +54,14 @@ const SkillCard: React.FC<SkillCardProps> = ({ name, level, icon, index }) => {
         <span>Advanced</span>
         <span>Expert</span>
       </div>
+      </TiltCard>
     </motion.div>
   );
 };
 
 const SkillsSection: React.FC = () => {
   return (
-    <section id="skills" className="py-20 bg-dark-800">
+    <section id="skills" className="section-dim py-24">
       <div className="container mx-auto px-4 md:px-6">
         <SectionHeading
           title="Skills & Expertise"
@@ -83,7 +85,7 @@ const SkillsSection: React.FC = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.5 }}
-          className="mt-16 p-6 bg-dark-700 rounded-lg border border-dark-600"
+          className="mt-16 p-6 hud-panel"
         >
           <h3 className="text-xl font-bold text-white mb-4">Additional Skills & Tools</h3>
           <div className="flex flex-wrap gap-3">
@@ -100,7 +102,7 @@ const SkillsSection: React.FC = () => {
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.3, delay: index * 0.03 }}
-                className="px-3 py-1.5 bg-dark-600 text-gray-300 rounded-full text-sm"
+                className="px-3 py-1.5 bg-primary-400/10 border border-primary-400/30 text-primary-200 rounded-sm text-sm"
               >
                 {skill}
               </motion.span>

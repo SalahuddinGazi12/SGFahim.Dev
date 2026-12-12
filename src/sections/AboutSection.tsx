@@ -1,7 +1,8 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Award, Gamepad2, Cpu, Globe } from 'lucide-react';
+import { Gamepad2, Cpu } from 'lucide-react';
 import SectionHeading from '../components/SectionHeading';
+import TiltCard from '../components/TiltCard';
 
 const AboutSection: React.FC = () => {
   const features = [
@@ -18,7 +19,7 @@ const AboutSection: React.FC = () => {
   ];
 
   return (
-    <section id="about" className="py-20 bg-dark-900">
+    <section id="about" className="section-dim py-24">
       <div className="container mx-auto px-4 md:px-6">
         <SectionHeading 
           title="About Me" 
@@ -64,11 +65,12 @@ const AboutSection: React.FC = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
-                className="bg-dark-800 p-6 rounded-lg border border-dark-700 hover:border-primary-500/50 transition-all duration-300"
               >
-                <div className="mb-4">{feature.icon}</div>
-                <h4 className="text-xl font-semibold text-white mb-2">{feature.title}</h4>
-                <p className="text-gray-400">{feature.description}</p>
+                <TiltCard className="hud-panel p-6 h-full">
+                  <div className="mb-4">{feature.icon}</div>
+                  <h4 className="text-xl font-semibold text-white mb-2">{feature.title}</h4>
+                  <p className="text-gray-400">{feature.description}</p>
+                </TiltCard>
               </motion.div>
             ))}
           </div>

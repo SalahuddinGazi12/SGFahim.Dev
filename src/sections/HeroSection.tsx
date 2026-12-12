@@ -1,115 +1,124 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ArrowDown } from 'lucide-react';
+import { ArrowDown, Play } from 'lucide-react';
 import Button from '../components/Button';
-import ParticleBackground from '../components/particles/ParticleBackground';
+
+const stats = ['6+ YRS EXP', 'UNITY · C#', 'PC · MOBILE · VR/AR'];
 
 const HeroSection: React.FC = () => {
-  const scrollToVideos = () => {
-    const videosSection = document.getElementById('videos');
-    if (videosSection) {
-      videosSection.scrollIntoView({ behavior: 'smooth' });
-    }
+  const scrollTo = (id: string) => {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
   };
 
   return (
-    <section 
+    <section
       id="hero"
-      className="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-b from-dark-950 to-dark-900"
+      className="relative min-h-screen flex items-center overflow-hidden pt-24 pb-16"
     >
-      <ParticleBackground />
-      
-      <div className="container mx-auto px-4 md:px-6 z-10">
-        <div className="text-center max-w-4xl mx-auto">
+      {/* Keeps the left column readable over the 3D scene */}
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-dark-950/60 to-dark-950/40 lg:bg-gradient-to-r lg:from-dark-950/80 lg:via-dark-950/30 lg:to-transparent" />
+
+      <div className="container mx-auto px-4 md:px-6 relative z-10">
+        <div className="max-w-2xl">
+          {/* Player tag */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8, ease: "easeOut" }}
-            className="mb-6 relative inline-block"
+            initial={{ opacity: 0, x: -30 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.6 }}
+            className="flex items-center gap-5 mb-8"
           >
-            <div className="w-40 h-40 md:w-48 md:h-48 rounded-full overflow-hidden border-4 border-primary-500 p-1">
+            <div className="hex shrink-0 bg-gradient-to-br from-primary-400 to-secondary-400 p-[3px] w-24 h-24 md:w-28 md:h-28">
               <img
-                src="/images/profile.jpg" 
-                alt="Unity Developer" 
-                className="w-full h-full object-cover rounded-full"
+                src="/images/profile.jpg"
+                alt="Salahuddin Gazi Fahim"
+                className="hex w-full h-full object-cover"
               />
             </div>
-            <div className="absolute -bottom-3 -right-3 bg-primary-600 text-white p-2 rounded-full">
-              <motion.div
-                animate={{ rotate: [0, 10, 0, 10, 0] }}
-                transition={{ repeat: Infinity, duration: 3, ease: "easeInOut" }}
-              >
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M12 12L20 7.5V16.5L12 12Z" fill="currentColor" />
-                  <path d="M4 7.5L12 12L4 16.5V7.5Z" fill="currentColor" />
-                  <path d="M12 2L20 6.5L12 11L4 6.5L12 2Z" fill="currentColor" />
-                  <path d="M12 13L20 17.5L12 22L4 17.5L12 13Z" fill="currentColor" />
-                </svg>
-              </motion.div>
+            <div className="font-display text-xs tracking-[0.3em]">
+              <div className="flex items-center gap-2 text-secondary-300">
+                <span className="inline-block h-2 w-2 rounded-full bg-success-500 shadow-[0_0_8px_#10b981]" />
+                PLAYER 1
+              </div>
+              <div className="mt-2 text-primary-300">READY TO PLAY</div>
             </div>
           </motion.div>
 
-          <motion.h1 
+          <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-            className="text-4xl md:text-6xl font-bold text-white mb-4"
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="text-4xl sm:text-5xl lg:text-6xl font-black uppercase leading-tight text-white mb-3"
           >
-            <span className="block">Salahuddin Gazi Fahim</span>
-            <span className="text-primary-500">Unity Game Developer</span>
+            <span className="glitch block" data-text="Salahuddin">Salahuddin</span>
+            <span className="glitch block" data-text="Gazi Fahim">Gazi Fahim</span>
           </motion.h1>
 
-          <motion.p 
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.35 }}
+            className="font-display text-xl md:text-2xl font-bold gradient-text mb-6"
+          >
+            Unity Game Developer
+          </motion.p>
+
+          <motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.5 }}
-            className="text-xl text-gray-300 mb-8 max-w-2xl mx-auto"
+            className="text-lg text-gray-300 mb-6 max-w-xl"
           >
             Creating immersive game experiences with cutting-edge Unity development,
             bringing virtual worlds to life with passion and technical expertise.
           </motion.p>
 
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.7 }}
-            className="flex flex-col sm:flex-row gap-4 justify-center"
+            transition={{ duration: 0.6, delay: 0.6 }}
+            className="flex flex-wrap gap-2 mb-8"
           >
-            <Button 
-              variant="primary" 
+            {stats.map((s) => (
+              <span
+                key={s}
+                className="font-display text-[11px] tracking-[0.2em] px-3 py-1.5 border border-primary-400/40 bg-primary-400/10 text-primary-200"
+              >
+                {s}
+              </span>
+            ))}
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.75 }}
+            className="flex flex-col sm:flex-row gap-4"
+          >
+            <Button
+              variant="primary"
               size="lg"
-              onClick={scrollToVideos}
+              icon={<Play size={16} fill="currentColor" />}
+              onClick={() => scrollTo('videos')}
             >
-              View My Work
+              Start
             </Button>
-            <Button 
-              variant="outline" 
-              size="lg"
-              href="#contact"
-              onClick={() => {
-                const contactSection = document.getElementById('contact');
-                if (contactSection) {
-                  contactSection.scrollIntoView({ behavior: 'smooth' });
-                }
-              }}
-            >
+            <Button variant="outline" size="lg" onClick={() => scrollTo('contact')}>
               Contact Me
             </Button>
           </motion.div>
         </div>
       </div>
 
-      <motion.div 
+      <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1.5, duration: 1 }}
-        className="absolute bottom-10 left-1/2 transform -translate-x-1/2"
+        className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1 font-display text-[10px] tracking-[0.35em] text-primary-300/80"
       >
-        <motion.div
-          animate={{ y: [0, 10, 0] }}
-          transition={{ repeat: Infinity, duration: 2 }}
-        >
-          <ArrowDown className="text-gray-400 cursor-pointer" onClick={scrollToVideos} />
+        SCROLL TO PLAY
+        <motion.div animate={{ y: [0, 8, 0] }} transition={{ repeat: Infinity, duration: 1.8 }}>
+          <ArrowDown size={18} className="cursor-pointer" onClick={() => scrollTo('about')} />
         </motion.div>
       </motion.div>
     </section>

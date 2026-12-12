@@ -12,7 +12,7 @@ const PublishedGameCard: React.FC<{ game: PublishedGame }> = ({ game }) => {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.6 }}
-      className="bg-dark-800 rounded-2xl overflow-hidden border border-dark-500/60 shadow-xl shadow-primary-500/5"
+      className="hud-panel overflow-hidden"
     >
       <div className="p-6 md:p-10 grid grid-cols-1 lg:grid-cols-5 gap-8">
         {/* Left: info */}
@@ -62,7 +62,7 @@ const PublishedGameCard: React.FC<{ game: PublishedGame }> = ({ game }) => {
 
           <div className="grid grid-cols-3 gap-3 mb-6">
             {game.meta.map((m) => (
-              <div key={m.label} className="bg-dark-900 rounded-lg p-3 text-center">
+              <div key={m.label} className="bg-dark-900/70 border border-primary-400/20 p-3 text-center">
                 <div className="text-white font-semibold">{m.value}</div>
                 <div className="text-xs text-gray-500">{m.label}</div>
               </div>
@@ -76,7 +76,7 @@ const PublishedGameCard: React.FC<{ game: PublishedGame }> = ({ game }) => {
               rel="noopener noreferrer"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.98 }}
-              className="inline-flex items-center gap-2 py-2.5 px-5 rounded-lg bg-secondary-500 hover:bg-secondary-600 text-white font-medium shadow-lg hover:shadow-secondary-500/40 transition-colors"
+              className="inline-flex items-center gap-2 py-2.5 px-5 rounded-sm bg-secondary-400 hover:bg-secondary-300 text-dark-900 font-semibold border-b-4 border-secondary-700 hover:shadow-neon-pink transition-colors"
             >
               <Play size={18} />
               Get it on Google Play
@@ -88,7 +88,7 @@ const PublishedGameCard: React.FC<{ game: PublishedGame }> = ({ game }) => {
                 rel="noopener noreferrer"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.98 }}
-                className="inline-flex items-center gap-2 py-2.5 px-5 rounded-lg border-2 border-primary-400 text-primary-200 hover:bg-primary-500/10 font-medium transition-colors"
+                className="inline-flex items-center gap-2 py-2.5 px-5 rounded-sm border-2 border-primary-400 text-primary-200 hover:bg-primary-400/10 hover:shadow-neon-cyan font-medium transition-colors"
               >
                 <Apple size={18} />
                 Download on App Store
@@ -122,7 +122,7 @@ const PublishedGamesSection: React.FC = () => {
   return (
     <section
       id="published"
-      className="py-20 bg-gradient-to-b from-dark-900 via-primary-950 to-dark-900"
+      className="section-dim py-24"
     >
       <div className="container mx-auto px-4 md:px-6">
         <SectionHeading

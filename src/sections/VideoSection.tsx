@@ -14,7 +14,7 @@ const VideoCard: React.FC<{ video: any; index: number }> = ({ video, index }) =>
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.5, delay: index * 0.1 }}
-      className="bg-dark-800 rounded-xl overflow-hidden transition-all duration-300 group hover:shadow-xl hover:shadow-primary-500/10"
+      className="hud-panel overflow-hidden group"
     >
       <div className="relative aspect-video">
         <iframe
@@ -41,7 +41,7 @@ const VideoCard: React.FC<{ video: any; index: number }> = ({ video, index }) =>
 
 const VideoSection: React.FC = () => {
   return (
-    <section id="videos" className="py-20 bg-dark-900">
+    <section id="videos" className="section-dim py-24">
       <div className="container mx-auto px-4 md:px-6">
         <SectionHeading
           title="Video Showcase"

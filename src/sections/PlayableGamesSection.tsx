@@ -26,7 +26,7 @@ const GameCard: React.FC<{ game: PlayableGame; index: number }> = ({ game, index
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.5, delay: index * 0.15 }}
-      className="bg-dark-900 rounded-xl overflow-hidden flex flex-col transition-all duration-300 hover:shadow-xl hover:shadow-primary-500/10"
+      className="hud-panel overflow-hidden flex flex-col"
     >
       {/* Game frame */}
       <div
@@ -58,7 +58,7 @@ const GameCard: React.FC<{ game: PlayableGame; index: number }> = ({ game, index
           >
             <Gamepad2 size={48} className="text-primary-200/60" />
             <span className="text-2xl font-display font-bold text-white">{game.title}</span>
-            <span className="inline-flex items-center gap-2 bg-secondary-500 group-hover:bg-secondary-600 text-white font-medium py-2.5 px-6 rounded-lg shadow-lg transition-colors">
+            <span className="inline-flex items-center gap-2 bg-secondary-400 group-hover:bg-secondary-300 text-dark-900 font-display font-bold uppercase tracking-widest text-sm py-2.5 px-6 rounded-sm border-b-4 border-secondary-700 transition-colors">
               <Play size={18} />
               Play Now
             </span>
@@ -76,7 +76,7 @@ const GameCard: React.FC<{ game: PlayableGame; index: number }> = ({ game, index
           {game.tags.map((tag) => (
             <span
               key={tag}
-              className="text-xs px-3 py-1 rounded-full bg-dark-700 text-gray-300 border border-dark-500"
+              className="text-xs px-3 py-1 rounded-sm bg-primary-400/10 text-primary-200 border border-primary-400/30"
             >
               {tag}
             </span>
@@ -87,7 +87,7 @@ const GameCard: React.FC<{ game: PlayableGame; index: number }> = ({ game, index
           {playing && (
             <button
               onClick={goFullscreen}
-              className="inline-flex items-center gap-2 text-sm py-2 px-4 rounded-lg bg-primary-500 hover:bg-primary-600 text-white transition-colors"
+              className="inline-flex items-center gap-2 text-sm py-2 px-4 rounded-sm bg-primary-400 hover:bg-primary-300 text-dark-900 font-semibold transition-colors"
             >
               <Maximize2 size={16} />
               Fullscreen
@@ -97,7 +97,7 @@ const GameCard: React.FC<{ game: PlayableGame; index: number }> = ({ game, index
             href={game.playUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 text-sm py-2 px-4 rounded-lg border border-dark-500 text-gray-300 hover:text-white hover:border-primary-400 transition-colors"
+            className="inline-flex items-center gap-2 text-sm py-2 px-4 rounded-sm border border-dark-400 text-gray-300 hover:text-white hover:border-primary-400 transition-colors"
           >
             <ExternalLink size={16} />
             Open in new tab
@@ -110,7 +110,7 @@ const GameCard: React.FC<{ game: PlayableGame; index: number }> = ({ game, index
 
 const PlayableGamesSection: React.FC = () => {
   return (
-    <section id="play" className="py-20 bg-dark-800">
+    <section id="play" className="section-dim py-24">
       <div className="container mx-auto px-4 md:px-6">
         <SectionHeading
           title="Play For Fun"

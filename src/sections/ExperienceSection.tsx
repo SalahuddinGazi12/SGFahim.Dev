@@ -32,10 +32,10 @@ const TimelineItem: React.FC<TimelineItemProps> = ({
       className="flex gap-6"
     >
       <div className="flex flex-col items-center">
-        <div className={`p-3 rounded-full ${current ? 'bg-primary-500' : 'bg-dark-700'} text-white`}>
+        <div className={`p-3 rounded-sm ${current ? 'bg-primary-400 text-dark-900 shadow-neon-cyan' : 'bg-dark-600 text-primary-300 border border-primary-400/30'}`}>
           {icon}
         </div>
-        {!isLast && <div className="w-px h-full bg-dark-700 my-2"></div>}
+        {!isLast && <div className="w-px h-full bg-primary-400/25 my-2"></div>}
       </div>
       <div className="pb-10">
         <span className="text-sm text-gray-400 font-medium block mb-1">{date}</span>
@@ -49,7 +49,7 @@ const TimelineItem: React.FC<TimelineItemProps> = ({
 
 const ExperienceSection: React.FC = () => {
   return (
-    <section id="experience" className="py-20 bg-dark-900">
+    <section id="experience" className="section-dim py-24">
       <div className="container mx-auto px-4 md:px-6">
         <SectionHeading
           title="Experience & Education"

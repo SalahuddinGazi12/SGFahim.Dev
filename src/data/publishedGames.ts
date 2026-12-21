@@ -1,5 +1,9 @@
 import { PublishedGame } from '../types';
 
+const DEV_ROLES = ['Game Development', 'Play Store Publishing'];
+const playUrl = (id: string) => `https://play.google.com/store/apps/details?id=${id}`;
+const img = (id: string) => `https://play-lh.googleusercontent.com/${id}`;
+
 export const publishedGames: PublishedGame[] = [
   {
     id: 'bubble-shooter-bubble-pop',
@@ -34,5 +38,170 @@ export const publishedGames: PublishedGame[] = [
       'https://play.google.com/store/apps/details?id=com.bubbleshooter.bubble.pop.shoot.ball.puzzle.master.games',
     // Add the App Store link here when you have it, e.g. 'https://apps.apple.com/app/id...'
     appStoreUrl: undefined,
+    featured: true,
+  },
+
+  // ---- More published games (Play Store) ----
+  {
+    id: 'urban-life',
+    title: 'Urban Life',
+    tagline: 'Manage time & money in a busy urban city.',
+    description:
+      'A 3D simulation game about getting around the city efficiently. Reach your destinations on time to earn extra money, and watch the clock so you do not lose it.',
+    highlights: [
+      'Tap building icons and pick a vehicle to travel',
+      'Arrive on time for bonus money, run late and lose it',
+      'Daily objectives that reward saving time',
+      '3D city with simple one-finger controls',
+    ],
+    roles: DEV_ROLES,
+    meta: [
+      { label: 'Genre', value: 'Simulation' },
+      { label: 'Content Rating', value: '3+' },
+      { label: 'Platform', value: 'Android' },
+    ],
+    iconUrl: img('HdRvSwkoJf3ULlQ7ruTOm_XePTidB1s13p8WYh86G5MymgBkgE67wsvBKZIqR2WgDER7Ykzx4Zc2xJ6d-vTdug=w240-h480'),
+    screenshots: [
+      img('H6uszcPe3ztI0OF7ICzMuqe0R-eTJkykwJTQCUlN-umy1mkr9151eLxQR72p3WAyiJX4mQaWnsKAkfdw_x7UUuo=w526-h296'),
+      img('UjRAJDIRdNSbtbRqWmo4OpSWXZan105e610frYLfqletO4jUNHcr3Xg9PrVcUGR7nCJEmj8yEAWFZ5wSOYvTjD4=w526-h296'),
+      img('lFIowuWYNvWJd5klHiS_xChCjqs5Qr4Oq2EYYktsNZANcP2G85rEcNHBFvicipLK9An1PwpX6QfF1T5dpqfvRQ=w526-h296'),
+      img('sv1cIM1XYhUhJRLFhfaViW5Xu5jARX8T8lKA5YHcwDixwlTfGADdSZY8Ab-W6KsOzPVPMlP3G40FL8MRvVs2Ww=w526-h296'),
+      img('IA7x1ff36thMCQVu-T0kRmkQxq1L0-yd2nmO1pigQFsMSr9TAOOJEBiqpAK-Jyf4SB5i2cYrJxT2dztZgDtV9Q=w526-h296'),
+      img('GvgMGnDKe5ItktrnGUlqwqVuq3vwdlJn-zVzSxTkqr2rpKoSKg-vhwCcpVi4f6R2YsSjbU0PdhntObBPHBV-lzQ=w526-h296'),
+      img('MfxEqi7d0oA3JkJxBQ0rClpn2pq_gMK1LPzFryIyGpIzG5agqUBbcz7EwGouSPTe-7vAS7rzjDiyODsmd7IPOg=w526-h296'),
+      img('mpp4PHPGE44_TyznsX6DBPGxX1GKjxC_bOXAhCOox9G9OdbkAe5zT0r3uvsvLpjBW6i39HE1QYb0pMp2CF-4pw=w526-h296'),
+    ],
+    playStoreUrl: playUrl('com.ByGames.UrbanLife'),
+  },
+  {
+    id: 'fire-escape-3d',
+    title: 'Fire Escape 3D',
+    tagline: 'Escape before you get caught by fire!',
+    description:
+      'A fast 3D casual game where you tap obstacles and grab fire extinguishers to get out of burning rooms while dodging flaming objects.',
+    highlights: [
+      'Tap obstacles and collect fire extinguishers to escape',
+      '3D levels full of interactive objects',
+      'Simple one-finger controls',
+      'Level up to unlock new levels',
+    ],
+    roles: DEV_ROLES,
+    meta: [
+      { label: 'Genre', value: 'Casual' },
+      { label: 'Content Rating', value: '3+' },
+      { label: 'Platform', value: 'Android' },
+    ],
+    iconUrl: img('PXdRUc9D6Vs6JSu5BftM8KEK64lq4hOL1N9ILYqYbdRx4eAiZ_vP4uwbL_qhcE3dKk_ng7AJ93EGrdmmqKDXX6M=w240-h480'),
+    screenshots: [
+      img('fHvVN6k5wEJhelohe91VtCuClhm4vKJhFRp_HWgiN4TauOsLmnB6QL7P-FnkrEmm1eQUk94xastwGLyBx51dVw=w526-h296'),
+      img('G5ydL2_g-YKdOM4YNdZF2--_W7HoTvMCocywN9hTanjEMzWiVAMFtL4aYsOxWeoCDq1TSVbNW_HEOD1SEQ-Q=w526-h296'),
+      img('sFmMI-m0SlX5jdw6qIvDki4CWKl3kv5T5zEsboMP5es2XdPc-ZynlUvRCzyNTpKMMCDAL9gMmC3qn4N4vSC0=w526-h296'),
+      img('agKEBykfW1NlOPHgY8PpSmBrSeza62OpQfbMZFAr0u0dlJ7ZAZ_KJvS4PWxX3I-PO2LoSCdJMNgYgH5Cl_LBUw=w526-h296'),
+      img('8iiX_ZTGSfa4Lx62hDHp8zq0qrCPIx5Jym3OhkWkBoX-GVpZaeMtS9HkbNYz4LlWjo5ApBi1spLj69-qE7-L=w526-h296'),
+      img('HaopaDYQwD7UT3DywruELjhIGUguGcpNUgyjiq3vba9kGj8c9A0JmprtOosrFXV5DDl4eT4S7xd1WQvMB6T2=w526-h296'),
+      img('ljTVtvbchBHbOgu1ochcKevYrLX7YNZ1KXf3jPzRr1jTO_SiRYPmdIUUoOZLRuvgadtnYFRyaFfStMZ2pvl7=w526-h296'),
+      img('g2mYEclY_wbTUBp0s5ldfDZGVA6WzLMy-EM99CAd4FmSNyof4r-Gdk4m0OawlG7Y9F4Utm3H0lTz7y1Apegqmqw=w526-h296'),
+    ],
+    playStoreUrl: playUrl('com.BYgames.FireEscape3D'),
+  },
+  {
+    id: 'wordzmash',
+    title: 'WordZMash',
+    tagline: "Let's play WordZMash!",
+    description: 'A word puzzle game, live on Google Play.',
+    highlights: [],
+    roles: DEV_ROLES,
+    meta: [
+      { label: 'Genre', value: 'Puzzle' },
+      { label: 'Content Rating', value: '3+' },
+      { label: 'Platform', value: 'Android' },
+    ],
+    iconUrl: img('hCqv111FpGKv90EOvh0Ip9vyBd_v7920a5aV9MP3fYJTFi8iZn4CnLH3d3Ru5c3cF6YNg2LMPm9CTziJiIaLgmc=w240-h480'),
+    screenshots: [
+      img('bVfDAKBrV7MhsGeuscz9ge3ObtcUKSzrY9s3EUkyivmuGUYJelx2SoeCw5y2LQcuNQNLxfzDiETp_ojShjuVmw=w526-h296'),
+      img('0WyhvEJPwvVHYBZh_CwOIMXZRfClu4gSOXTHeS0NwyU_PchLgLdl1YtzYeRL8DjoJwUhUYQqQys8OqASdFuL6A=w526-h296'),
+      img('taygzjG3EkmxEQ_slPcxCjntrcRNQVQMq1zXl-SLZK03nqYNFsV1POKA9oym1xeslUBUZKtl7Ka6lnQoNB3FNrA=w526-h296'),
+      img('oucyi8fEzCEb1WBUxCM2EXfYRP907ccLzgcmBjWvUvDjQ6tFV5mlWDbvXF8g688cVY_Y6AEJc6mDBsYAuqgf=w526-h296'),
+      img('zoStSKlU9hq2sCkmNa-95M9lHI4ktZ8sMIw9IRQfBhKY_3-GnOKUnM_N9zYjcbutQjhXOoUvAVP19Fdlt478Uw=w526-h296'),
+      img('t4OOie5g4e6duN-tjNx4Og7b88hXy8Xptw6D8-6x4ZXdE-rDRqgirXpcF0HXtZzuarTRHzT5GfQOdgoAQMhZ=w526-h296'),
+      img('3lSfkqkhc2kkyHKNgvhBMx9qHqrWxge5lWftnUIZCchs6h5gRR955gv8fG9nJaIykTfVhgaASmUFhmxkOvmKpe8=w526-h296'),
+      img('GbgENW-pcECZBF6vnYICYq8pcsCj00-pnxBv3ZZP25G-9-R6SzXSiMIUHPn6sXl3YEYMOdpbKBjP7OCNqWBFNr8=w526-h296'),
+    ],
+    playStoreUrl: playUrl('com.ByGames.WordZMash'),
+  },
+  {
+    id: 'pirate-hunter',
+    title: 'Pirate Hunter',
+    tagline: 'Hunt the mighty pirates and become the King of the Sea!',
+    description: 'A casual pirate-hunting game on the open sea, live on Google Play.',
+    highlights: [],
+    roles: DEV_ROLES,
+    meta: [
+      { label: 'Genre', value: 'Casual' },
+      { label: 'Content Rating', value: '3+' },
+      { label: 'Platform', value: 'Android' },
+    ],
+    iconUrl: img('F2u4Q0pEfM__Jis78Ggf3CsvBSH-Fk9qxVP1Md4g3um_i6qld5c3exW3i2b1vsnpUnS_9H_yIKC_gYtGDpIa=w240-h480'),
+    screenshots: [
+      img('fW2_3BFObCMeuX3w_X7m79soDp9nhFcowczYVPh4W84DC50O_hMZdcYT3ANOjDfAYQD4TSrtad1QVbu3T1sw=w526-h296'),
+      img('K1rh_h8s_k5MeTITEo0zgvSQcQdST4EoVlsZJxYRdGzK9PRER8kVZ15vvHJ41Ealo-nu2Rs1mwYwDNpdHQk_=w526-h296'),
+      img('6jLBmLa6-X58G5toUFpJY6szi2RA_DN6ZMDwyciQ-T9raJ6_ne0CJfkiTp-DPH8uX5z9_SbsBTBIbvmUQ-gXAg=w526-h296'),
+      img('e1Wv-NVWCBHI5xymhRvscyrPHr9q1WnpE76oFiqOdGnrZENmTJKbJnPel5W-ohJt4U0KgxwhZc1AcrekLYub=w526-h296'),
+      img('I2I7MLWGPmTySd1SbU8LTsli1sK9A1JudV0H4vwOp8XEOhSIRZvqaUlUE8FQOh9ChkS3900j1qAa3_ktm0J6xA=w526-h296'),
+      img('ErVb9eywdHBoG4qKiJJu6yXFvHfGj4NpCwd2cHxczhMeeD2yhlGKdCqsVmPA2zRzTcep3G-UCNfdLVdYji_638U=w526-h296'),
+      img('wawmnc1MIKr4pvGEmx2D5r_1qD0vlDELKbvjEsCtEqEYTH8XgTQMiRis62kO3VZeeu8EqMnhDaBxbw5U__gScGs=w526-h296'),
+      img('Af14Cj9eH5geGxFYHhZZI5MWVIcMwz6rztkKiAjr4s5y1bAA69xKRSv_zjOCZtdeCHNFSoVj3B3zNcL8oCOr=w526-h296'),
+    ],
+    playStoreUrl: playUrl('com.ByGames.PirateHunter'),
+  },
+  {
+    id: 'crack-the-number',
+    title: 'Crack The Number',
+    tagline: 'The most interesting number puzzle game ever!',
+    description: 'A number-cracking puzzle game, live on Google Play.',
+    highlights: [],
+    roles: DEV_ROLES,
+    meta: [
+      { label: 'Genre', value: 'Casual' },
+      { label: 'Content Rating', value: '3+' },
+      { label: 'Platform', value: 'Android' },
+    ],
+    iconUrl: img('NZsWOHi9PwPZWDtjkwQq21pdbNVL-2SChljxYMRlvqF4DFQctTwEKBidNeUeo5xxCx1D03t2sh9b7-Yv88y6yg=w240-h480'),
+    screenshots: [
+      img('v5NfLzhaCgxh7aj7rWWOpPwBbJwGaAzVAEYcDoamxgdRTn1k8uaSepLIqHO2GLcySugvhIWrYk03rlp4uVL6lg=w526-h296'),
+      img('k3NmTNEoBNaB_Y5NcyvcrRyuSEjoV2Q7COQ9Lvjq1-P3GH0Do81ZJrgYADX593sW_M6Es-UVmu8X1xhcyKZRyw=w526-h296'),
+      img('TOeINTylOAfT1kqKjOy1KC6mSmytGRcOQJ2NjwhFjKiwpq7Y7Iyf1f3yCy4i5emgJDn7qzjlUk_qNoxEL371=w526-h296'),
+      img('K-ER16Mrs518a78LT6JFv3gZFgm2TGelX8dFyRJZiBXaGBIMq945FFo0rrWUq2AT5O1VQywIAuzEZiAfRYpM4g=w526-h296'),
+      img('dR-pq2z7Rm8Z0lf3_dz4sazB_LCq8PHT1S9zJ5L0DpNjUrF2PBQRqkWd-e_np8cgaN0-5QzkShB2a2gfNtoymeI=w526-h296'),
+      img('D2pA_HlHGJd8R3kLnS8aXxdFwcTDd3C_HK6YNdtks35tdq-FbGC2xHTrZ8oFCnS3ixu7Nr9bIJQRblMuLdux_L4=w526-h296'),
+      img('hsCtI0PDJukQ2QIYb9P9hC6NvHob9dh_zksDoXK0sTcTa7fsJ4FbL6TDbofuqKwpS8-rojliTMoanFqYTY-pmw=w526-h296'),
+      img('AmQrMMiOFatw65ty8auSS3gxPmyRuDZ1DfyZpsA0mg3xV7CQvPfZlwF_13TCuehcXBhDrXIi5Yc1KYy46iNaYHM=w526-h296'),
+    ],
+    playStoreUrl: playUrl('com.ByGames.CrackTheNumber'),
+  },
+  {
+    id: 'planet-roll',
+    title: 'Planet Roll',
+    tagline: 'The most interesting space game ever.',
+    description: 'A casual space game, live on Google Play.',
+    highlights: [],
+    roles: DEV_ROLES,
+    meta: [
+      { label: 'Genre', value: 'Casual' },
+      { label: 'Content Rating', value: '3+' },
+      { label: 'Platform', value: 'Android' },
+    ],
+    iconUrl: img('KH8FDmYQA0WhPD7Kf6yqYPOy9lq5vKN8jvWuTBL_SivVvZdCW6z6bSduY1sXLA7fZNML1K9mnQGy6aD9y9qh=w240-h480'),
+    screenshots: [
+      img('JwHgerVtYuPe-Mj_daGZi9Rji0TFE0AqAljq0QHV5MYu7_zz-a0aTqWqWBD0nYgO-D_JIyQ8IAyrMw0K2PuKEng=w526-h296'),
+      img('rHz66thH41JCSuCRqifCVSfV9_rljelRw7C-QAOwaLsIKsGMcsOwm3gpoOp_oNebiWk5GIvgDm6zSOsm8QBJNDE=w526-h296'),
+      img('-8diZMEOYF1tovs8IY0oW_jx0zNb5y7rA_BuaW-cIIU33qbZtrqdjD4WSC6rCNH19aaQHbfIrudhj8XyQiq8AA=w526-h296'),
+      img('-ZIourwzIdhg5aAOJ_KcxZb8svhbjABTKITeY9t0Yt9JCYQIugi0Dv911Iqx34KX-403LhGcxIq0qHEVY5wo=w526-h296'),
+      img('fkKf4t-sXPs6yiTS_Jk0EVanStgAcEBPZg02nJjR8GZDNHzobkINJ14sVM3jHm7qytsP-L4CPXrCOO6xIvPT9bg=w526-h296'),
+      img('h6OIQ7efAtaam0wzC0DdTSdPiu5KwLDPll2sORUYJz8OTIWgSMRS0gpX6QGJOCvY7mA2oDjdYfq8zt-ylmv5iMM=w526-h296'),
+      img('e3ovQpp2nvDkkChwSqIOxhjhjALP1IwzBoJTmOmDL3I-BymbethhMzFMcW4pB8uQoLwe7v1tod_bszcdUo3x0A=w526-h296'),
+      img('QvPXh8o5Frk_d-S9n_tr2W7JTlhZ05thODg9WmTkvpEwYbpGUHobR9ake8hkrYTPH6hpBnxuyvS3e__8htjh3hE=w526-h296'),
+    ],
+    playStoreUrl: playUrl('com.ByGames.PlanetRoll'),
   },
 ];

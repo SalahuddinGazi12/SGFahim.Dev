@@ -72,6 +72,8 @@ export interface PublishedGame {
   screenshots: string[];
   playStoreUrl: string;
   appStoreUrl?: string;
+  /** Featured games get the large card; the rest render as compact cards in a grid. */
+  featured?: boolean;
 }
 
 // Video types

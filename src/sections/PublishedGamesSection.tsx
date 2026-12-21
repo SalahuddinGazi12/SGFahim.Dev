@@ -51,14 +51,16 @@ const PublishedGameCard: React.FC<{ game: PublishedGame }> = ({ game }) => {
             ))}
           </div>
 
-          <ul className="space-y-2 mb-6">
-            {game.highlights.map((item) => (
-              <li key={item} className="flex items-start gap-2 text-gray-300 text-sm">
-                <CheckCircle2 size={16} className="text-success-500 mt-0.5 shrink-0" />
-                <span>{item}</span>
-              </li>
-            ))}
-          </ul>
+          {game.highlights.length > 0 && (
+            <ul className="space-y-2 mb-6">
+              {game.highlights.map((item) => (
+                <li key={item} className="flex items-start gap-2 text-gray-300 text-sm">
+                  <CheckCircle2 size={16} className="text-success-500 mt-0.5 shrink-0" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          )}
 
           <div className="grid grid-cols-3 gap-3 mb-6">
             {game.meta.map((m) => (
@@ -118,7 +120,99 @@ const PublishedGameCard: React.FC<{ game: PublishedGame }> = ({ game }) => {
   );
 };
 
+const CompactGameCard: React.FC<{ game: PublishedGame; index: number }> = ({ game, index }) => {
+  const genre = game.meta.find((m) => m.label === 'Genre')?.value;
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 40 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.5, delay: (index % 2) * 0.1 }}
+      className="hud-panel overflow-hidden flex flex-col"
+    >
+      <div className="p-6 flex flex-col flex-1 min-w-0">
+        <div className="flex items-center gap-4 mb-4">
+          <img
+            src={game.iconUrl}
+            alt={`${game.title} icon`}
+            referrerPolicy="no-referrer"
+            loading="lazy"
+            className="w-16 h-16 rounded-2xl object-cover shadow-lg bg-dark-700 shrink-0"
+          />
+          <div className="min-w-0">
+            {genre && (
+              <span className="text-xs font-semibold uppercase tracking-wide text-secondary-300">
+                {genre}
+              </span>
+            )}
+            <h3 className="text-xl font-display font-bold text-white leading-tight">{game.title}</h3>
+          </div>
+        </div>
+
+        <p className="text-secondary-300 font-medium text-sm mb-2">{game.tagline}</p>
+        <p className="text-gray-400 text-sm mb-4">{game.description}</p>
+
+        {game.highlights.length > 0 && (
+          <ul className="space-y-1.5 mb-4">
+            {game.highlights.map((item) => (
+              <li key={item} className="flex items-start gap-2 text-gray-300 text-sm">
+                <CheckCircle2 size={14} className="text-success-500 mt-0.5 shrink-0" />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        )}
+
+        {/* Screenshots */}
+        <div className="flex gap-3 overflow-x-auto snap-x snap-mandatory pb-2 mb-4">
+          {game.screenshots.map((src, i) => (
+            <img
+              key={src}
+              src={src}
+              alt={`${game.title} screenshot ${i + 1}`}
+              referrerPolicy="no-referrer"
+              loading="lazy"
+              className="snap-center shrink-0 w-[80%] aspect-[526/296] object-cover rounded-lg bg-dark-700 border border-dark-500/60"
+            />
+          ))}
+        </div>
+
+        <div className="mt-auto flex flex-wrap items-center gap-3">
+          <motion.a
+            href={game.playStoreUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.98 }}
+            className="inline-flex items-center gap-2 py-2 px-4 text-sm rounded-sm bg-secondary-400 hover:bg-secondary-300 text-dark-900 font-semibold border-b-4 border-secondary-700 hover:shadow-neon-pink transition-colors"
+          >
+            <Play size={16} />
+            Get it on Google Play
+          </motion.a>
+          {game.appStoreUrl && (
+            <motion.a
+              href={game.appStoreUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.98 }}
+              className="inline-flex items-center gap-2 py-2 px-4 text-sm rounded-sm border-2 border-primary-400 text-primary-200 hover:bg-primary-400/10 hover:shadow-neon-cyan font-medium transition-colors"
+            >
+              <Apple size={16} />
+              App Store
+            </motion.a>
+          )}
+        </div>
+      </div>
+    </motion.div>
+  );
+};
+
 const PublishedGamesSection: React.FC = () => {
+  const featured = publishedGames.filter((g) => g.featured);
+  const others = publishedGames.filter((g) => !g.featured);
+
   return (
     <section
       id="published"
@@ -126,15 +220,23 @@ const PublishedGamesSection: React.FC = () => {
     >
       <div className="container mx-auto px-4 md:px-6">
         <SectionHeading
-          title="New Published Game"
-          subtitle="Built end to end: full development, plus App Store and Play Store publishing"
+          title="New Published Games"
+          subtitle="Built end to end: full development and store publishing"
         />
 
         <div className="space-y-10">
-          {publishedGames.map((game) => (
+          {featured.map((game) => (
             <PublishedGameCard key={game.id} game={game} />
           ))}
         </div>
+
+        {others.length > 0 && (
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-10">
+            {others.map((game, index) => (
+              <CompactGameCard key={game.id} game={game} index={index} />
+            ))}
+          </div>
+        )}
       </div>
     </section>
   );
